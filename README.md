@@ -10,10 +10,13 @@ Hanya `opencode.ai` yang didekripsi. Host lain diteruskan apa adanya.
 
 | Item | Nilai |
 |---|---|
-| Proxy | `http://opencode:<password>@174.128.205.143:3128` |
+| Proxy | `http://opencode:daacbe44b1b60bb3c15b2841@174.128.205.143:3128` |
 | User | `opencode` |
-| Password | dibagikan publik oleh operator |
+| Password | `daacbe44b1b60bb3c15b2841` |
 | Sertifikat CA | `mitmproxy-ca-cert.pem` (file di repo ini) |
+
+Password dan alamat proxy bersifat publik. Password sudah tersimpan di repo,
+jadi script memakainya otomatis tanpa perlu mengetiknya lagi.
 
 ## Setup
 
@@ -21,10 +24,8 @@ Hanya `opencode.ai` yang didekripsi. Host lain diteruskan apa adanya.
 
 1. Unduh atau clone repo ini, lalu buka folder-nya.
 2. Klik dua kali `setup.bat`.
-3. Ketik `on` saat diminta, lalu masukkan password proxy.
-4. Password disimpan di `.password` di folder yang sama. Karena sudah tersimpan,
-   menjalankan `setup.bat` lagi tidak akan bertanya password.
-5. Untuk mematikan: jalankan `setup.bat`, lalu ketik `off`.
+3. Ketik `on` saat diminta.
+4. Untuk mematikan: jalankan `setup.bat`, lalu ketik `off`.
 
 Script mencari binary `opencode` otomatis di beberapa lokasi umum. Kalau tidak
 ditemukan, script akan menampilkan lokasi yang dicek — pasang OpenCode lalu
@@ -45,22 +46,19 @@ chmod +x proxy.sh
 ./proxy.sh off
 ```
 
-Sama seperti di Windows: password diminta sekali, lalu disimpan di `.password`.
-
 ### Manual
 
 ```bash
 mkdir -p ~/.config/opencode
 cp mitmproxy-ca-cert.pem ~/.config/opencode/mitmproxy-ca.pem
 
-opencode service set env HTTPS_PROXY 'http://opencode:PASSWORD@174.128.205.143:3128'
-opencode service set env HTTP_PROXY  'http://opencode:PASSWORD@174.128.205.143:3128'
+opencode service set env HTTPS_PROXY 'http://opencode:daacbe44b1b60bb3c15b2841@174.128.205.143:3128'
+opencode service set env HTTP_PROXY  'http://opencode:daacbe44b1b60bb3c15b2841@174.128.205.143:3128'
 opencode service set env NODE_EXTRA_CA_CERTS "$HOME/.config/opencode/mitmproxy-ca.pem"
 opencode service start
 ```
 
-Ganti `PASSWORD` dengan password yang kamu terima. Setelah itu jalankan satu
-request model untuk memastikan jalur keluar berfungsi.
+Setelah itu jalankan satu request model untuk memastikan jalur keluar berfungsi.
 
 ## Catatan keamanan
 

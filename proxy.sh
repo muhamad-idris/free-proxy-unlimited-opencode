@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Aktifkan / nonaktifkan proxy OpenCode di mesin client.
 #
-#   ./proxy.sh on     minta password sekali, simpan ke .password, lalu setting service
-#   ./proxy.sh off    lepas setting proxy dari service (password tetap disimpan)
+#   ./proxy.sh on     pasang CA lalu aktifkan proxy di service
+#   ./proxy.sh off    lepas setting proxy dari service
+#
+# Password diambil dari repo. File .password, kalau ada, dipakai sebagai pengganti.
 #
 set -euo pipefail
 
@@ -15,6 +17,7 @@ OPENCODE_BIN="${OPENCODE_BIN:-opencode}"
 PROXY_HOST="174.128.205.143"
 PROXY_PORT="3128"
 PROXY_USER="opencode"
+DEFAULT_PASSWORD="daacbe44b1b60bb3c15b2841"
 
 die() { echo "[x] $*" >&2; exit 1; }
 
@@ -35,19 +38,13 @@ urlencode() {
 }
 
 read_password() {
-  local password
+  local password="$DEFAULT_PASSWORD"
   if [[ -f "$PASS_FILE" ]]; then
     password="$(tr -d '\r\n' < "$PASS_FILE")"
     [[ -n "$password" ]] || die "$PASS_FILE kosong. Hapus lalu jalankan 'on' lagi."
     echo "[i] Password dibaca dari $PASS_FILE"
   else
-    echo "Password proxy belum tersimpan."
-    read -rsp "Password proxy: " password
-    echo
-    [[ -n "$password" ]] || die "Password tidak boleh kosong."
-    printf '%s\n' "$password" > "$PASS_FILE"
-    chmod 600 "$PASS_FILE"
-    echo "[i] Password disimpan di $PASS_FILE (izin 600)"
+    echo "[i] Password dibaca dari repo"
   fi
   PASSWORD="$password"
 }

@@ -13,6 +13,7 @@ $CaDst     = Join-Path $env:APPDATA 'opencode\mitmproxy-ca.pem'
 $ProxyHost = '174.128.205.143'
 $ProxyPort = '3128'
 $ProxyUser = 'opencode'
+$DefaultPassword = 'daacbe44b1b60bb3c15b2841'
 
 # Lokasi umum binary opencode di Windows, dicek berurutan.
 $OcCandidates = @(
@@ -60,22 +61,8 @@ function Read-ProxyPassword {
         return $pw
     }
 
-    Write-Host 'Password proxy belum tersimpan.'
-    $secure = Read-Host 'Password proxy' -AsSecureString
-    $pw = [System.Net.NetworkCredential]::new('', $secure).Password
-    if ([string]::IsNullOrEmpty($pw)) {
-        throw 'Password tidak boleh kosong.'
-    }
-
-    [System.IO.File]::WriteAllText($PassFile, "$pw`n")
-    try {
-        $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-        & icacls $PassFile /inheritance:r /grant "${user}:F" | Out-Null
-    } catch {
-        Write-Warning "Gagal membatasi izin $PassFile : $($_.Exception.Message)"
-    }
-    Write-Host "[i] Password disimpan di $PassFile"
-    return $pw
+    Write-Host '[i] Password dibaca dari repo'
+    return $DefaultPassword
 }
 
 function Get-ProxyUrl {
