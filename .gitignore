@@ -1,0 +1,8 @@
+# Jangan pernah commit private key CA mitmproxy
+mitmproxy-ca.pem
+mitmproxy-ca.p12
+.mitmproxy/
+*.key
+
+# Password proxy milik client
+.password
